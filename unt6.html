@@ -1,0 +1,745 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>امتحان قصيدة فتح طبرية</title>
+
+<style>
+:root {
+  --bg:#f3f6fb;
+  --card:#fff;
+  --ink:#172033;
+  --muted:#64748b;
+  --primary:#2457d6;
+  --line:#e3e9f2;
+  --good:#16834a;
+  --bad:#c73535;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:Tahoma,Arial,sans-serif;
+  line-height:1.8;
+}
+
+header {
+  background:linear-gradient(120deg,#101d3b,#2457d6);
+  color:white;
+  padding:34px 18px;
+  text-align:center;
+}
+
+header h1 {
+  margin:0 0 8px;
+  font-size:clamp(23px,4vw,34px);
+}
+
+header p {
+  margin:0;
+  color:#dce6ff;
+}
+
+.container {
+  width:min(1000px,94%);
+  margin:24px auto 50px;
+}
+
+.toolbar {
+  display:flex;
+  gap:12px;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  background:white;
+  border:1px solid var(--line);
+  padding:14px 18px;
+  border-radius:14px;
+  margin-bottom:18px;
+  box-shadow:0 5px 18px #1b37600b;
+}
+
+.progress-wrap {
+  flex:1;
+  min-width:180px;
+}
+
+.progress-label {
+  display:flex;
+  justify-content:space-between;
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:5px;
+}
+
+.progress {
+  height:8px;
+  background:#e9eef8;
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.progress>div {
+  height:100%;
+  width:0;
+  background:var(--primary);
+  transition:width .2s;
+}
+
+.counter {
+  font-weight:bold;
+  color:var(--primary);
+  white-space:nowrap;
+}
+
+.question {
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:20px;
+  margin:0 0 14px;
+  box-shadow:0 4px 16px #1b376008;
+}
+
+.q-head {
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  margin-bottom:13px;
+}
+
+.q-number {
+  background:#eaf0ff;
+  color:var(--primary);
+  font-weight:bold;
+  border-radius:9px;
+  padding:3px 11px;
+  white-space:nowrap;
+}
+
+.q-text {
+  font-size:16px;
+  font-weight:700;
+  white-space:pre-wrap;
+}
+
+.options {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+}
+
+.option {
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  padding:11px 13px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  cursor:pointer;
+  transition:.15s;
+  background:white;
+}
+
+.option:hover {
+  border-color:#9bb4f5;
+  background:#f8faff;
+}
+
+.option:has(input:checked) {
+  border-color:var(--primary);
+  background:#eef3ff;
+}
+
+.option input {
+  margin-top:7px;
+  accent-color:var(--primary);
+  width:17px;
+  height:17px;
+  flex-shrink:0;
+}
+
+.letter {
+  font-weight:bold;
+  color:var(--primary);
+  min-width:20px;
+}
+
+.actions {
+  display:flex;
+  justify-content:center;
+  margin:26px 0;
+}
+
+button {
+  border:0;
+  border-radius:11px;
+  padding:13px 28px;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+#submitBtn {
+  background:var(--primary);
+  color:white;
+  box-shadow:0 7px 18px #2457d633;
+}
+
+#submitBtn:hover {
+  background:#1946b9;
+}
+
+#submitBtn:disabled {
+  background:#888;
+  cursor:not-allowed;
+}
+
+#result {
+  display:none;
+  margin-top:26px;
+}
+
+.score-card {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:17px;
+  padding:25px;
+  text-align:center;
+}
+
+.score {
+  font-size:48px;
+  font-weight:800;
+  color:var(--primary);
+  line-height:1.3;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-top:18px;
+}
+
+.stat {
+  background:#f5f7fb;
+  border-radius:12px;
+  padding:12px;
+}
+
+.stat strong {
+  display:block;
+  font-size:24px;
+}
+
+.stat span {
+  font-size:13px;
+  color:var(--muted);
+}
+
+.review-title {
+  margin:28px 0 12px;
+}
+
+.review {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:17px;
+  margin-bottom:12px;
+}
+
+.review.wrong {
+  border-right:5px solid var(--bad);
+}
+
+.review.correct {
+  border-right:5px solid var(--good);
+}
+
+.review p {
+  margin:6px 0;
+}
+
+.your-answer {
+  color:var(--bad);
+}
+
+.correct-answer {
+  color:var(--good);
+  font-weight:bold;
+}
+
+.review-option {
+  padding:5px 9px;
+  border-radius:7px;
+  margin:4px 0;
+  background:#f7f8fb;
+}
+
+.review-option.right {
+  background:#eaf8f0;
+  color:#116b3c;
+  font-weight:bold;
+}
+
+.review-option.chosen-wrong {
+  background:#fff0f0;
+  color:#a52222;
+}
+
+.note {
+  color:var(--muted);
+  font-size:13px;
+  text-align:center;
+  margin-top:15px;
+}
+
+@media(max-width:650px) {
+  .options {
+    grid-template-columns:1fr;
+  }
+
+  .question {
+    padding:15px;
+  }
+
+  .stats {
+    grid-template-columns:1fr;
+  }
+
+  .toolbar {
+    align-items:stretch;
+  }
+}
+
+@media print {
+  body { background:white; }
+  header {
+    background:white;
+    color:#111;
+    border-bottom:2px solid #333;
+  }
+  .toolbar,.actions { display:none; }
+  .question,.review,.score-card {
+    box-shadow:none;
+    break-inside:avoid;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>الامتحان الإلكتروني</h1>
+  <p>قصيدة فتح طبرية — اختر إجابة واحدة لكل سؤال</p>
+</header>
+
+<main class="container">
+
+  <section class="toolbar">
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span>نسبة إكمال الإجابة</span>
+        <span id="progressText">0%</span>
+      </div>
+      <div class="progress">
+        <div id="progressBar"></div>
+      </div>
+    </div>
+
+    <div class="counter">
+      <span id="answered">0</span> /
+      <span id="total"></span> سؤال مجاب
+    </div>
+  </section>
+
+  <form id="examForm">
+    <div id="questions"></div>
+
+    <div class="actions">
+      <button id="submitBtn" type="submit">
+        إنهاء الامتحان وعرض النتيجة
+      </button>
+    </div>
+  </form>
+
+  <section id="result">
+
+    <div class="score-card">
+      <h2>النتيجة النهائية</h2>
+
+      <div class="score" id="scoreText">0 / 0</div>
+
+      <div id="percentText"></div>
+
+      <div class="stats">
+        <div class="stat">
+          <strong id="correctCount" style="color:var(--good)">0</strong>
+          <span>إجابات صحيحة</span>
+        </div>
+
+        <div class="stat">
+          <strong id="wrongCount" style="color:var(--bad)">0</strong>
+          <span>إجابات خاطئة</span>
+        </div>
+
+        <div class="stat">
+          <strong id="blankCount">0</strong>
+          <span>أسئلة بلا إجابة</span>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="review-title">مراجعة الأخطاء والإجابات</h2>
+
+    <div id="reviewList"></div>
+
+    <div class="actions">
+      <button type="button" onclick="window.print()">
+        طباعة النتيجة
+      </button>
+    </div>
+
+  </section>
+
+  <p class="note">
+    عدد الأسئلة: 46 سؤالًا. الأسئلة 13–19 غير متوفرة في الملف الأصلي.
+  </p>
+
+</main>
+
+<script>
+
+// الأسئلة والخيارات الأصلية
+const questions = [
+{number:1,question:"صاحب قصيدة (فتح طبرية):",options:[
+{letter:"أ",text:"ابن الساعاتي"},{letter:"ب",text:"الشاغوري"},{letter:"ج",text:"عبدالله رضوان"},{letter:"د",text:"الرفاعي"}]},
+
+{number:2,question:"جميع ما يأتي يعد من الأغراض الشعرية التي نظم فيها ابن الساعاتي ما عدا:",options:[
+{letter:"أ",text:"الغزل"},{letter:"ب",text:"وصف الطبيعة"},{letter:"ج",text:"الرثاء"},{letter:"د",text:"مدح السلاطين والأمراء"}]},
+
+{number:3,question:"أدرتَ على الفرنجِ وقد تلاقتْ جموعُهُمُ عليكَ رَحًى طحونا، معنى (رَحًى طحونا):",options:[
+{letter:"أ",text:"الكتيبة الضعيفة"},{letter:"ب",text:"الجندي القوي"},{letter:"ج",text:"الجماعة من الناس"},{letter:"د",text:"الكتيبة شديدة الطحن"}]},
+
+{number:4,question:"ففي بَيْسَانَ ذاقوا منك بُؤسا وفي صفدٍ أتوك مصفّدينا، جذر كلمة (مصفّدينا):",options:[
+{letter:"أ",text:"ص ف د"},{letter:"ب",text:"ا ص ف د"},{letter:"ج",text:"ف د ص"},{letter:"د",text:"ص د ف"}]},
+
+{number:5,question:"جَعَلتَ صباحَ أهليها ظلاما وأبدلتَ الزئيرَ بها أنينا، المقصود بالعبارة:",options:[
+{letter:"أ",text:"تغيّر حال الصليبيين، وانقلابها من الرخاء والعزة إلى الشدّةِ والمَذَلَّة؛ بسبب الهزيمة."},{letter:"ب",text:"تغيّر حال المسلمين بعد الهزيمة."},{letter:"ج",text:"تغيّر حال أهل بيت المقدس للحزن."},{letter:"د",text:"لا شيء مما ذكر."}]},
+
+{number:6,question:"واحدة من الأبيات التالية تحمل كلمة بمعنى: (المرأة التي تُسبى بالحرب):",options:[
+{letter:"أ",text:"جَلَتْ عَزْمَاتُكَ الفَتْحَ المُبِينَا / فَقَدْ قَرَّتْ عُيونُ الْمُؤْمِنِينَا"},{letter:"ب",text:"رددتَ أَخِيذَةَ الإسلام لمّا / غدا صرفُ القضاء بها ضمينا"},{letter:"ج",text:"غَدَتْ فِي وَجْنَةِ الأَيَّامِ خَالًا / وفي جيدِ العُلا عقدًا ثمينا"},{letter:"د",text:"فَيا لَلَّهِ كَم سَرَّتْ قُلُوبًا! / ويا للهِ كَمْ أَبْكَتْ عُيونا"}]},
+
+{number:7,question:"تناقض مشاعر المسلمين والصليبيين من جرّاء هذا الفتح، البيت الذي احتوى على الفكرة:",options:[
+{letter:"أ",text:"فَيا لَلَّهِ كَم سَرَّتْ قُلُوبًا! / ويا للهِ كَمْ أَبْكَتْ عُيونا"},{letter:"ب",text:"وما طبريةٌ إلَّا هَدِيٌّ / تَرَفَّعَ عَن أَكُفِّ اللامسينا"},{letter:"ج",text:"منالٌ بَذَّ أهلَ الأرضِ طُرًّا / سواك ومَعْقِلٌ أعيا القُرونا"},{letter:"د",text:"قضيتَ فريضةَ الإسلام منها / وصدّقتَ الأماني والظنونا"}]},
+
+{number:8,question:"واحدة من الأبيات التالية أحال الشاعر فيها إلى سياق تاريخي:",options:[
+{letter:"أ",text:"ففي بيسانَ ذاقوا مِنكَ بؤسا / وَفِي صفدٍ أَتَوْكَ مُصَفِّدِينا"},{letter:"ب",text:"لقد جرّدتَ عزمًا ناصِرِيًّا / يُحدِّث عن سَناهُ طورُ سينا"},{letter:"ج",text:"منالٌ بَذَّ أهلَ الأرضِ طُرًّا / سواك ومَعْقِلٌ أعيا القُرونا"},{letter:"د",text:"فكُنتَ كيوسفَ الصِّدِّيق حقًّا / لهُ هَوَتِ الكواكبُ ساجدينا"}]},
+
+{number:9,question:"واحدة من الأبيات التالية أحال الشاعر فيها إلى سياق ديني:",options:[
+{letter:"أ",text:"وخانَهُمُ الزَّمانُ ولا مَلامٌ / فلسْتَ بِمُبْغِضٍ زمنًا خَؤونا"},{letter:"ب",text:"ففي بيسانَ ذاقوا منك بؤسا / وَفِي صفدٍ أَتَوْكَ مُصَفِّدِينا"},{letter:"ج",text:"لقد جاءَتْهُمُ الأحداثُ جمعًا / كأنَّ صُروفَها كانتْ كمينا"},{letter:"د",text:"تَهُزُّ مَعاطفَ القدسِ ابتهاجا / وتُرضي عنك مكةَ والحجونا"}]},
+
+{number:10,question:"فلا عَدِمَ الشَّامُ وساكنوهُ ظُبًا تشفي بها الدَّاءَ الدَّفينا، الدلالة التي أدّاها أسلوب النفي:",options:[
+{letter:"أ",text:"الدّعاءُ بطول البقاء"},{letter:"ب",text:"التقرير"},{letter:"ج",text:"التعجب"},{letter:"د",text:"الإنكار"}]},
+
+{number:11,question:"البيت الذي ظهرت فيه مشاعر التناقض بين طرفين مختلفين هو:",options:[
+{letter:"أ",text:"لقد أتعبتَ من طلبَ المعالي / وحاولَ أن يسوسَ المسلمينا"},{letter:"ب",text:"فيا للهِ كم سرّت قلوبا / ويا للهِ كم أبكت عيونا"},{letter:"ج",text:"جعلتَ صباحَ أهليها ظلاما / وأبدلتَ الزئيرَ بها أنينا"},{letter:"د",text:"وإن تكُ آخِرًا وخلاكَ ذمٌّ / فإنَّ محمّدًا في الآخرينا"}]},
+
+{number:12,question:"البيت الدال على أن (ما أخذ بالقوة لا يسترد إلا بالقوة) هو:",options:[
+{letter:"أ",text:"منالٌ بذَّ أهلَ الأرضِ طرًّا / سواك ومعقلٌ أعيا القرونا"},{letter:"ب",text:"جعلتَ صباحَ أهليها ظلاما / وأبدلتَ الزئيرَ بها أنينا"},{letter:"ج",text:"لقد جاءتهم الأحداثُ جمعا / كأن صروفها كانت كمينا"},{letter:"د",text:"رددتَ أخيذةَ الإسلام لمّا / غدا صرفُ القضاء بها ضمينا"}]},
+
+{number:20,question:"البيت الذي صور فيه الشاعر طبرية كالعروس في جمالها وتفردها:",options:[
+{letter:"أ",text:"غدت في وجنة الأيام خالا / وفي جيد العلا عقدا ثمينا"},{letter:"ب",text:"وما طبرية إلا هديٌّ / ترفع عن أكف اللامسينا"},{letter:"ج",text:"منال بذّ أهل الأرض طرا / سواك ومعقل أعيا القرونا"},{letter:"د",text:"حصانُ الذيل لم تُقذف بسوء / وسل عنها الليالي والسنينا"}]},
+
+{number:21,question:"البيت الذي يبين شدة الذل والحالة التي تدل على عجز العدو واستسلامه:",options:[
+{letter:"أ",text:"وخانهم الزمان ولا ملام / فلست بمبغض زمنا خؤونا"},{letter:"ب",text:"جعلت صباح أهليهم ظلاما / وأبدلت الزئير بها أنينا"},{letter:"ج",text:"فيا لله كم سرت قلوبا! / ويا لله كم أبكت عيونا!"},{letter:"د",text:"ففي بيسان ذاقوا منك بؤسا / وفي صفد أتوك مصفدينا"}]},
+
+{number:22,question:"جذر كلمة (هوت) الواردة في البيت الشعري: فكنت كيوسف الصديق حقا / له هوت الكواكب ساجدينا:",options:[
+{letter:"أ",text:"هوي"},{letter:"ب",text:"هوى"},{letter:"ج",text:"هو"},{letter:"د",text:"هوو"}]},
+
+{number:23,question:"الشيء الذي أعجز الأمراء والقادة في قول الشاعر: منال بذّ أهل الأرض طرا / سواك ومعقل أعيا القرونا:",options:[
+{letter:"أ",text:"الوصول إلى منزلة صلاح الدين"},{letter:"ب",text:"فتح بيت المقدس"},{letter:"ج",text:"محبة الناس لصلاح الدين"},{letter:"د",text:"المنزلة الدينية التي وصل لها صلاح الدين"}]},
+
+{number:24,question:"التصوير في قول الشاعر: غدت في وجنة الأيام خالا / وفي جيد العلا عقدا ثمينا:",options:[
+{letter:"أ",text:"صور الأيام بالفتاة وصور طبرية شامة على خدها، وشبه العلا بالفتاة وطبرية بالعقد الثمين يزينها"},{letter:"ب",text:"صور طبرية بالشامة، وصورها بفتاة ترتدي عقدا ثمينا"},{letter:"ج",text:"صور طبرية بالفتاة التي على خدها شامة، وصورها بالفتاة التي ترتدي العقد الثمين"},{letter:"د",text:"صور الأيام بالشامة والعقد الثمين الذي يزين طبرية"}]},
+
+{number:25,question:"من أهم الأغراض الشعرية التي نظم فيها ابن الساعاتي شعره:",options:[
+{letter:"أ",text:"مدح السلاطين والأمراء"},{letter:"ب",text:"الغزل والفخر بالقادة"},{letter:"ج",text:"الغزل ووصف الطبيعة ومدح السلاطين والأمراء"},{letter:"د",text:"المدح والفخر ووصف الطبيعة"}]},
+
+{number:26,question:"طلب ابن الساعاتي من صلاح الدين في قصيدته (فتح طبرية):",options:[
+{letter:"أ",text:"أن يحرر باقي المدن"},{letter:"ب",text:"أن يفتح حطين"},{letter:"ج",text:"أن يدخل طبرية آمنا"},{letter:"د",text:"أن يقاتل الصليبيين بقوة"}]},
+
+{number:27,question:"البيت الذي ورد فيه سمت العفاف الذي نزّه طبرية كلها من رأسها إلى أطرافها:",options:[
+{letter:"أ",text:"فلو أن الجماد يطيق نطقا / لنادتك ادخلوها آمنينا"},{letter:"ب",text:"جعلت صباح أهليها ظلاما / وأبدلت الزئير بها أنينا"},{letter:"ج",text:"أعدت بها الليالي وهي بيض / وقد كانت بها الأيام جونا"},{letter:"د",text:"حصانُ الذيل لم تُقذف بسوء / وسل عنها الليالي والسنينا"}]},
+
+{number:28,question:"البيت الذي فيه دعاء في قول الشاعر:",options:[
+{letter:"أ",text:"فلو أن الجماد يطيق نطقا / لنادتك ادخلوها آمنينا"},{letter:"ب",text:"فلا عدم الشام وساكنوه / ظبا تشفي بها الداء الدفينا"},{letter:"ج",text:"قضيت فريضة الإسلام منها / وصدقت الأماني والظنونا"},{letter:"د",text:"جلت عزماتك الفتح المبينا / فقد قرت عيون المؤمنينا"}]},
+
+{number:29,question:"من خلال دراستك لقصيدة (فتح طبرية) الصفات التي اتصفت بها طبرية:",options:[
+{letter:"أ",text:"الجميلة / العفيفة / المصونة"},{letter:"ب",text:"الجمال"},{letter:"ج",text:"الشموخ"},{letter:"د",text:"الصمود"}]},
+
+{number:30,question:"تعظيم مكانة الفتح، وبيان أثره في الأمة الإسلامية. البيت الذي احتوى على الفكرة:",options:[
+{letter:"أ",text:"فَيا لَلَّهِ كَم سَرَّتْ قُلُوبًا! / ويا للهِ كَمْ أَبْكَتْ عُيونا"},{letter:"ب",text:"وما طبريةٌ إلَّا هَدِيٌّ / تَرَفَّعَ عَن أَكُفِّ اللامسينا"},{letter:"ج",text:"منالٌ بَذَّ أهلَ الأرضِ طُرًّا / سواك ومَعْقِلٌ أعيا القُرونا"},{letter:"د",text:"جَلَتْ عَزْمَاتُكَ الفَتْحَ المُبِينَا / فَقَدْ قَرَّتْ عُيونُ الْمُؤْمِنِينَا"}]},
+
+{number:31,question:"البيت الشعري الذي احتوى على كلمة بمعنى (كفيلاً):",options:[
+{letter:"أ",text:"فلو أن الجماد يطيق نطقا / لنادتك ادخلوها آمنينا"},{letter:"ب",text:"فلا عدم الشام وساكنوه / ظبا تشفي بها الداء الدفينا"},{letter:"ج",text:"قضيت فريضة الإسلام منها / وصدقت الأماني والظنونا"},{letter:"د",text:"ردَدتَ أَخِيذَةَ الإسلام لمّا / غَدا صَرفُ القَضاءِ بها ضَمِينا"}]},
+
+{number:32,question:"البيت الشعري الذي شبه فيه الشاعر طبرية (بالشامة):",options:[
+{letter:"أ",text:"فَيا لَلَّهِ كَم سَرَّتْ قُلُوبًا! / ويا للهِ كَمْ أَبْكَتْ عُيونا"},{letter:"ب",text:"وما طبريةٌ إلَّا هَدِيٌّ / تَرَفَّعَ عَن أَكُفِّ اللامسينا"},{letter:"ج",text:"منالٌ بَذَّ أهلَ الأرضِ طُرًّا / سواك ومَعْقِلٌ أعيا القُرونا"},{letter:"د",text:"غَدَتْ فِي وَجْنَةِ الأَيَّامِ خَالًا / وفي جيدِ العُلا عِقدًا ثمينا"}]},
+
+{number:33,question:"البيت الشعري الذي احتوى على كلمة بمعنى (فاق):",options:[
+{letter:"أ",text:"فَيا لَلَّهِ كَم سَرَّتْ قُلُوبًا! / ويا للهِ كَمْ أَبْكَتْ عُيونا"},{letter:"ب",text:"وما طبريةٌ إلَّا هَدِيٌّ / تَرَفَّعَ عَن أَكُفِّ اللامسينا"},{letter:"ج",text:"منالٌ بَذَّ أهلَ الأرضِ طُرًّا / سواك ومَعْقِلٌ أعيا القُرونا"},{letter:"د",text:"غَدَتْ فِي وَجْنَةِ الأَيَّامِ خَالًا / وفي جيدِ العُلا عِقدًا ثمينا"}]},
+
+{number:34,question:"البيت الشعري الذي احتوى على كلمة بمعنى (الحصن):",options:[
+{letter:"أ",text:"قضيتَ فريضةَ الإسلام منها / وصدّقتَ الأماني والظنونا"},{letter:"ب",text:"وما طبريةٌ إلَّا هَدِيٌّ / تَرَفَّعَ عَن أَكُفِّ اللامسينا"},{letter:"ج",text:"منالٌ بَذَّ أهلَ الأرضِ طُرًّا / سواك ومَعْقِلٌ أعيا القُرونا"},{letter:"د",text:"غَدَتْ فِي وَجْنَةِ الأَيَّامِ خَالًا / وفي جيدِ العُلا عِقدًا ثمينا"}]},
+
+{number:35,question:"أعدت بها الليالي وهي بيض وقد كانت بها الأيام جونا، تعد عبارة بياض الليالي كناية عن:",options:[
+{letter:"أ",text:"شدة ضوء القمر في طبرية."},{letter:"ب",text:"الخير والسعادة التي غمرت أهل طبرية بعد الفتح."},{letter:"ج",text:"طول ساعات النهار في فصل الصيف."},{letter:"د",text:"الاستعداد العسكري للمعركة."}]},
+
+{number:36,question:"أعدت بها الليالي وهي بيض وقد كانت بها الأيام جونا، تعد عبارة الأيام الجون كناية عن:",options:[
+{letter:"أ",text:"الظلم والبؤس الذي نزل بأهل طبرية أثناء الاحتلال الصليبي."},{letter:"ب",text:"كثرة الغبار المتصاعد من المعركة."},{letter:"ج",text:"الأيام التي يشتد فيها الحر."},{letter:"د",text:"مهارة الفرسان في القتال."}]},
+
+{number:37,question:"الغاية الفنية من توظيف الطباق (بياض الليالي / الأيام الجون) هي:",options:[
+{letter:"أ",text:"تزيين البيت الشعري بالمحسنات اللفظية فقط."},{letter:"ب",text:"إظهار مهارة الشاعر في استخدام مفردات اللغة."},{letter:"ج",text:"إبراز المعنى والدلالة على ذروة التحوّل الذي أحدثه صلاح الدين في طبرية."},{letter:"د",text:"وصف الطبيعة الجغرافية لمدينة طبرية."}]},
+
+{number:38,question:"وصف ما صنع صلاح الدين بالصليبيين في وقعات متلاحقة، البيت الذي احتوى على الفكرة:",options:[
+{letter:"أ",text:"وخانهم الزمان ولا ملام / فلست بمبغض زمنا خؤونا"},{letter:"ب",text:"جعلت صباح أهليهم ظلاما / وأبدلت الزئير بها أنينا"},{letter:"ج",text:"فيا لله كم سرت قلوبا! / ويا لله كم أبكت عيونا!"},{letter:"د",text:"ففي بيسان ذاقوا منك بؤسا / وفي صفد أتوك مصفدينا"}]},
+
+{number:39,question:"البيت الذي أدى إلى سبب ونتيجة:",options:[
+{letter:"أ",text:"فلو أنَّ الجَمادَ يُطِيقُ نطقا / لنادتك ادخلوها آمنينا"},{letter:"ب",text:"تَهُزُّ مَعاطِفَ القُدس ابتهاجًا / وتُرضي عنك مكةَ والحجونا"},{letter:"ج",text:"جلت عزماتك الفتح المبينا / فقد قرت عيون المؤمنين"},{letter:"د",text:"لقد أتعبت من طلب المعالي / وحاولَ أنْ يَسُوسَ المُسلمينا"}]},
+
+{number:40,question:"قول فاطمة الزهراء عند موت النبي: صبت علي مصائب لو أنها صبت على الأيام صرن لياليا، عيّن البيت الذي يوافق في مضمونه ما سبق:",options:[
+{letter:"أ",text:"وخانَهُمُ الزّمانُ ولا مَلامٌ / فلسْتَ بِمُبْغِضٍ زمنًا خَؤونا"},{letter:"ب",text:"ففي بيسانَ ذاقوا مِنكَ بؤسا / وَفِي صفدٍ أَتَوْكَ مُصَفِّدِينا"},{letter:"ج",text:"لقد جاءَتْهُمُ الأحداثُ جَمْعًا / كأنَّ صُروفها كانَتْ كمينا"},{letter:"د",text:"جعلتَ صباحَ أهليها ظلامًا / وأبدلتَ الزَّئيرَ بها أنينا"}]},
+
+{number:41,question:"دلالة تكرار الشاعر لسمة العزيمة في القائد صلاح الدين الأيوبي هي:",options:[
+{letter:"أ",text:"الإشارة إلى صعوبة معركة طبرية."},{letter:"ب",text:"تأكيد عظمة هذه السمة والتصاقها بشخصية البطل القائد."},{letter:"ج",text:"رغبة الشاعر في إطالة القصيدة."},{letter:"د",text:"وصف الحالة النفسية للجيش."}]},
+
+{number:42,question:"اختيار الشاعر لطور سيناء دون غيره من الأماكن يعود إلى:",options:[
+{letter:"أ",text:"قربه الجغرافي من مدينة طبرية."},{letter:"ب",text:"أنه مكان مقدس، ذكره دلالة على ابتهاج الأماكن المقدسة بالفتح وسعة انتشار خبره."},{letter:"ج",text:"لأنه المكان الذي بدأت منه المعركة."},{letter:"د",text:"كثرة الجبال في المنطقة التي دارت فيها الحرب."}]},
+
+{number:43,question:"القيمة المستفادة من قول الشاعر: قضيت فريضة الإسلام منها:",options:[
+{letter:"أ",text:"التغني بجمال مدينة القدس."},{letter:"ب",text:"أداء الواجب الديني وهو تحرير بيت المقدس، والوفاء بالعهود."},{letter:"ج",text:"أهمية العلم في قيادة الجيوش."},{letter:"د",text:"وصف كثرة عدد المقاتلين."}]},
+
+{number:44,question:"القيمة التي يبرزها البيت: لقد أتعبت من طلب المعالي:",options:[
+{letter:"أ",text:"القيادة الرشيدة، والعزيمة القوية، والقدوة الحسنة."},{letter:"ب",text:"وصف مشقة السفر وطول الطريق."},{letter:"ج",text:"التحذير من طلب الشهرة والمكانة."},{letter:"د",text:"الإشادة بذكاء العدو وقوته."}]},
+
+{number:45,question:"العاطفة البارزة في الأبيات التي تمدح إنجازات صلاح الدين هي:",options:[
+{letter:"أ",text:"الحزن على الشهداء."},{letter:"ب",text:"الشوق لزيارة الأماكن المقدسة."},{letter:"ج",text:"الفخر بالقائد والاعتزاز به والإعجاب بخصاله."},{letter:"د",text:"الخوف من ضياع النصر."}]},
+
+{number:46,question:"المقصود بمصطلح التشخيص الذي وظفه ابن الساعاتي في قصيدته هو:",options:[
+{letter:"أ",text:"وصف ملامح وجه القائد صلاح الدين الأيوبي بدقة."},{letter:"ب",text:"بثّ الحياة في الأشياء بتجسيدها في صورة إنسان."},{letter:"ج",text:"ذكر أسماء الشخصيات التاريخية التي شاركت في الفتح."},{letter:"د",text:"تحديد الموقع الجغرافي لمدينة طبرية."}]},
+
+{number:47,question:"الغاية الفنية من استخدام التشخيص في قول الشاعر لنادتك ادخلوها آمنينا هي:",options:[
+{letter:"أ",text:"إثبات أن الجمادات تتكلم في الحقيقة."},{letter:"ب",text:"إضفاء حيوية وحركة على المشاهد الشاعرية الساكنة وتعميق الأثر العاطفي."},{letter:"ج",text:"مدح ذكاء صلاح الدين الأيوبي."},{letter:"د",text:"توضيح المسافة بين مكة وطبرية."}]},
+
+{number:48,question:"الدلالة الفنية لقول الشاعر وتُرضي عنك مكة والحجونا هي:",options:[
+{letter:"أ",text:"رغبة الشاعر في الذهاب للحج بعد المعركة."},{letter:"ب",text:"أن مكة كانت تعاني من الجفاف قبل الفتح."},{letter:"ج",text:"جعل الجمادات (مكة والحجون) شخوصاً تُعبر عن فرحها وإظهار مشاعرها بالفتح."},{letter:"د",text:"الإشارة إلى أن المعركة حدثت في شهر ذي الحجة."}]},
+
+{number:49,question:"يظهر عنصر الحركة والصوت في قول الشاعر (أَتَوْكَ مُصَفَّدِينا) من خلال:",options:[
+{letter:"أ",text:"وصف جمال ثياب الأسرى."},{letter:"ب",text:"تجسيد مشهد الأسر بحركة الأسرى وأصوات السلاسل لإضفاء الحياة على الصورة."},{letter:"ج",text:"الإشارة إلى سرعة وصول الجيش."},{letter:"د",text:"مدح كرم القائد صلاح الدين."}]},
+
+{number:50,question:"الأثر الفني لتوظيف التجانس الصوتي في الكلمات (بيسان / بؤسا) و(صفد / مصفدينا) هو:",options:[
+{letter:"أ",text:"التعبير عن الحزن الشديد."},{letter:"ب",text:"تقليل عدد أبيات القصيدة."},{letter:"ج",text:"إبراز المعنى، وجذب انتباه المتلقي، وإظهار القدرة اللغوية للشاعر."},{letter:"د",text:"وصف تضاريس المدن المفتوحة."}]},
+
+{number:51,question:"وظيفة التشخيص في قول الشاعر لنادتك ادخلوها آمنينا هي:",options:[
+{letter:"أ",text:"جعل القصيدة تبدو كقصة خيالية."},{letter:"ب",text:"بث الحياة في الأشياء بتجسيدها في صورة إنسان لإضفاء حيوية وحركة."},{letter:"ج",text:"مدح فصاحة لسان أهل طبرية."},{letter:"د",text:"الإشارة إلى أن الجمادات تتحدث لغة البشر."}]},
+
+{number:52,question:"دلالة تكرار سمة العزيمة في القائد صلاح الدين الأيوبي كما يراها الشاعر:",options:[
+{letter:"أ",text:"كثرة عدد المعارك التي خاضها."},{letter:"ب",text:"تأكيد عظمة هذه السمة والتصاقها الوثيق بشخصية البطل القائد."},{letter:"ج",text:"رغبة الشاعر في التأكيد على القوة البدنية."},{letter:"د",text:"الإشارة إلى كثرة عدد جيش المسلمين."}]},
+
+{number:53,question:"ذكر الشاعر لطور سيناء في القصيدة جاء للدلالة على:",options:[
+{letter:"أ",text:"رغبته في التوسع الجغرافي."},{letter:"ب",text:"ابتهاج الأماكن المقدسة بالفتح، وسعة انتشار خبر هذا الفتح المبين."},{letter:"ج",text:"أن المعركة النهائية حدثت فوق الجبل."},{letter:"د",text:"صعوبة الطريق الذي سلكه الجيش."}]}
+];
+
+// مفتاح الإجابات
+const answerKey = {
+1:"أ",2:"ج",3:"د",4:"أ",5:"أ",6:"ب",
+7:"أ",8:"أ",9:"د",10:"أ",11:"ب",12:"د",
+20:"ب",21:"د",22:"ب",23:"أ",24:"أ",25:"ج",
+26:"أ",27:"د",28:"ب",29:"أ",30:"د",31:"د",
+32:"د",33:"ج",34:"ج",35:"ب",36:"أ",37:"ج",
+38:"د",39:"ج",40:"د",41:"ب",42:"ب",43:"ب",
+44:"أ",45:"ج",46:"ب",47:"ب",48:"ج",49:"ب",
+50:"ج",51:"ب",52:"ب",53:"ب"
+};
+
+const questionsEl = document.getElementById("questions");
+const form = document.getElementById("examForm");
+
+document.getElementById("total").textContent = questions.length;
+
+// عرض جميع الأسئلة مرة واحدة
+function renderQuestions() {
+  questionsEl.innerHTML = questions.map(q => `
+    <article class="question" id="question-${q.number}">
+      <div class="q-head">
+        <span class="q-number">السؤال ${q.number}</span>
+        <div class="q-text">${escapeHTML(q.question)}</div>
+      </div>
+
+      <div class="options">
+        ${q.options.map(o => `
+          <label class="option">
+            <input type="radio"
+                   name="q${q.number}"
+                   value="${o.letter}">
+
+            <span class="letter">${o.letter}-</span>
+            <span>${escapeHTML(o.text)}</span>
+          </label>
+        `).join("")}
+      </div>
+    </article>
+  `).join("");
+}
+
+// حماية النصوص من تفسيرها كعناصر HTML
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, ch => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  }[ch]));
+}
+
+// تحديث شريط التقدم
+function updateProgress() {
+  const count = questions.filter(q =>
+    form.querySelector(`input[name="q${q.number}"]:checked`)
+  ).length;
+
+  const percent = Math.round(count / questions.length * 100);
+
+  document.getElementById("answered").textContent = count;
+  document.getElementById("progressText").textContent = percent + "%";
+  document.getElementById("progressBar").style.width = percent + "%";
+}
+
+questionsEl.addEventListener("change", updateProgress);
+
+// تصحيح الامتحان
+form.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  if (!confirm("هل أنت متأكد من إنهاء الامتحان وحساب النتيجة؟")) {
+    return;
+  }
+
+  let correct = 0;
+  let wrong = 0;
+  let blank = 0;
+
+  const review = [];
+
+  questions.forEach(q => {
+    const selected = form.querySelector(
+      `input[name="q${q.number}"]:checked`
+    );
+
+    const chosen = selected ? selected.value : null;
+    const correctAnswer = answerKey[q.number];
+
+    if (!chosen) {
+      blank++;
+    } else if (chosen === correctAnswer) {
+      correct++;
+    } else {
+      wrong++;
+    }
+
+    if (chosen !== correctAnswer) {
+      review.push({
+        q,
+        chosen,
+        correctAnswer
+      });
+    }
+  });
+
+  const percent = Math.round(correct / questions.length * 100);
+
+  // عرض النتيجة
+  document.getElementById("scoreText").textContent =
+    `${correct} / ${questions.length}`;
+
+  document.getElementById("percentText").textContent =
+    `النسبة المئوية: ${percent}%`;
+
+  document.getElementById("correctCount").textContent = correct;
+  document.getElementById("wrongCount").textContent = wrong;
+  document.getElementById("blankCount").textContent = blank;
+
+  // عرض الأخطاء
+  const reviewEl = document.getElementById("reviewList");
+
+  if (review.length === 0) {
+    reviewEl.innerHTML = `
+      <div class="review correct">
+        ممتاز! لم تخطئ في أي سؤال.
+      </div>
+    `;
+  } else {
+    reviewEl.innerHTML = review.map(item => `
+      <article class="review wrong">
+
+        <p>
+          <strong>السؤال ${item.q.number}:</strong>
+          ${escapeHTML(item.q.question)}
+        </p>
+
+        <p class="your-answer">
+          إجابتك: ${item.chosen ? item.chosen : "لم تجب عن السؤال"}
+        </p>
+
+        <p class="correct-answer">
+          الإجابة الصحيحة: ${item.correctAnswer}
+        </p>
+
+        ${item.q.options.map(o => `
+          <div class="review-option ${
+            o.letter === item.correctAnswer
+              ? "right"
+              : (o.letter === item.chosen ? "chosen-wrong" : "")
+          }">
+            ${o.letter}- ${escapeHTML(o.text)}
+            ${o.letter === item.correctAnswer ? "✓" : ""}
+          </div>
+        `).join("")}
+
+      </article>
+    `).join("");
+  }
+
+  // منع تغيير الإجابات بعد التسليم
+  form.querySelectorAll("input").forEach(input => {
+    input.disabled = true;
+  });
+
+  document.getElementById("submitBtn").disabled = true;
+  document.getElementById("submitBtn").textContent = "تم إنهاء الامتحان";
+
+  // إظهار النتيجة
+  document.getElementById("result").style.display = "block";
+
+  document.getElementById("result").scrollIntoView({
+    behavior:"smooth"
+  });
+});
+
+// تشغيل الامتحان
+renderQuestions();
+updateProgress();
+
+</script>
+</body>
+</html>

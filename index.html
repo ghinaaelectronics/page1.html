@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة التحكم الرئيسية</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Cairo',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:
+    linear-gradient(135deg,#0a0f1f,#161d31,#1a2540);
+    overflow:hidden;
+}
+
+/* دوائر مضيئة بالخلفية */
+body::before,
+body::after{
+    content:'';
+    position:absolute;
+    border-radius:50%;
+    filter:blur(120px);
+}
+
+body::before{
+    width:400px;
+    height:400px;
+    background:#00c3ff;
+    top:-100px;
+    left:-100px;
+}
+
+body::after{
+    width:450px;
+    height:450px;
+    background:#7a00ff;
+    bottom:-150px;
+    right:-100px;
+}
+
+.dashboard{
+    position:relative;
+    z-index:10;
+    width:95%;
+    max-width:1400px;
+}
+
+.header{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.header h1{
+    color:white;
+    font-size:60px;
+    font-weight:800;
+    margin-bottom:15px;
+}
+
+.header p{
+    color:#cfd8ff;
+    font-size:22px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,0.15);
+    border-radius:30px;
+    padding:40px;
+    text-align:center;
+    text-decoration:none;
+    color:white;
+    transition:.4s;
+    box-shadow:0 20px 40px rgba(0,0,0,.35);
+}
+
+.card:hover{
+    transform:translateY(-15px) scale(1.05);
+}
+
+.icon{
+    font-size:70px;
+    margin-bottom:20px;
+}
+
+.card h2{
+    font-size:34px;
+    margin-bottom:10px;
+}
+
+.card p{
+    color:#d8d8d8;
+    font-size:18px;
+}
+
+/* ألوان البطاقات */
+
+.page6{
+    background:linear-gradient(
+      135deg,
+      rgba(255,87,87,.35),
+      rgba(255,120,60,.15)
+    );
+}
+
+.page7{
+    background:linear-gradient(
+      135deg,
+      rgba(76,110,245,.35),
+      rgba(0,225,255,.15)
+    );
+}
+
+.page8{
+    background:linear-gradient(
+      135deg,
+      rgba(0,200,120,.35),
+      rgba(0,255,170,.15)
+    );
+}
+
+.page10{
+    background:linear-gradient(
+      135deg,
+      rgba(255,193,7,.35),
+      rgba(255,140,0,.15)
+    );
+}
+
+.footer{
+    margin-top:40px;
+    text-align:center;
+    color:#c5caf5;
+}
+
+</style>
+</head>
+<body>
+
+<div class="dashboard">
+
+    <div class="header">
+        <h1>🚀 لوحة التحكم الرئيسية</h1>
+        <p>اختر الصفحة التي تريد الانتقال إليها</p>
+    </div>
+
+    <div class="grid">
+
+        <a href="unt6.html" class="card page6">
+            <div class="icon">📘</div>
+            <h2>الصفحة 6</h2>
+            <p>الانتقال إلى الوحدة السادسة</p>
+        </a>
+
+        <a href="page7.html" class="card page7">
+            <div class="icon">📙</div>
+            <h2>الصفحة 7</h2>
+            <p>الانتقال إلى الوحدة السابعة</p>
+        </a>
+
+        <a href="page8.html" class="card page8">
+            <div class="icon">📗</div>
+            <h2>الصفحة 8</h2>
+            <p>الانتقال إلى الوحدة الثامنة</p>
+        </a>
+
+        <a href="page10.html" class="card page10">
+            <div class="icon">⭐</div>
+            <h2>الصفحة 10</h2>
+            <p>الانتقال إلى الوحدة العاشرة</p>
+        </a>
+
+    </div>
+
+    <div class="footer">
+        © 2026 Professional Navigation Dashboard
+    </div>
+
+</div>
+
+</body>
+</html>
